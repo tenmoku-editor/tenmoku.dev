@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tenmoku: a free, native code editor</title>
-  <meta name="description" content="Tenmoku is a free, open-source code editor written in Rust with a GPU-rendered UI. Language servers, a debugger, Git, a terminal, vim mode and AI agents whose edits you review. macOS, Windows and Linux.">
+  <meta name="description" content="Tenmoku is a free, open-source code editor written in Rust with a GPU-rendered UI. Language servers, a debugger, Git, a terminal, vim mode, more than 100 languages, sandboxed WebAssembly plugins and AI agents whose edits you review. macOS, Windows and Linux.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1c1613" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -29,6 +29,8 @@
     <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="28" height="28"> Tenmoku</a>
     <nav aria-label="Site">
       <a href="#features">Features</a>
+      <a href="#languages">Languages</a>
+      <a href="#security">Security</a>
       <a href="#download">Download</a>
       <a href="https://github.com/tenmoku-editor/tenmoku">GitHub</a>
     </nav>
@@ -38,7 +40,7 @@
     <section class="hero">
       <p class="eyebrow">Free and open source · Apache-2.0 · pre-1.0</p>
       <h1>A code editor that feels like a native app, because it is one.</h1>
-      <p class="lede">Tenmoku is written in Rust on <a href="https://www.gpui.rs/">GPUI</a> and drawn by your GPU. It has the parts of an IDE you reach for every day, from language servers to a debugger, and no embedded web runtime.</p>
+      <p class="lede">Tenmoku is written in Rust on <a href="https://www.gpui.rs/">GPUI</a> and drawn by your GPU. It has the parts of an IDE you reach for every day, from language servers to a debugger, highlighting for more than 100 languages, and no embedded web runtime. Plugins run in a WebAssembly sandbox, with only the access you grant.</p>
       <div class="cta">
         <a class="button primary" href="#download">Download</a>
         <a class="button" href="https://github.com/tenmoku-editor/tenmoku">View the source</a>
@@ -53,6 +55,178 @@
       </picture>
       <figcaption>Tenmoku editing its own source: a Rust file beside a Markdown preview, the Structure view, and btop in the terminal beside the Git graph.</figcaption>
     </figure>
+
+    <section id="languages" class="spotlight" aria-labelledby="languages-title">
+      <p class="eyebrow">Languages</p>
+      <h2 id="languages-title">More than 100 languages, built and signed by Tenmoku</h2>
+      <p class="intro">Every language below gets tree-sitter syntax highlighting, and a language inside another, such as a code block in Markdown or a regular expression in a string, is highlighted as itself. 25 are built into the app. The other 93 are WebAssembly grammars that the Tenmoku project builds from source and publishes in its own signed registry, not a third-party marketplace: the first time you open a file of one, Tenmoku offers to install it. Machines that can't reach GitHub can install the same files from an offline language pack.</p>
+      <div class="langs">
+        <h3>Built in</h3>
+        <ul>
+          <li>Bash</li>
+          <li>C</li>
+          <li>CSS</li>
+          <li>CSV and TSV</li>
+          <li>diff</li>
+          <li>Dockerfile</li>
+          <li>.env</li>
+          <li>Git commit, rebase, config, ignore and attributes files</li>
+          <li>Go</li>
+          <li>HTML</li>
+          <li>INI</li>
+          <li>Java</li>
+          <li>JavaScript</li>
+          <li>JSON</li>
+          <li>JSON5</li>
+          <li>Just</li>
+          <li>Lua</li>
+          <li>Make</li>
+          <li>Markdown</li>
+          <li>Python</li>
+          <li>Rust</li>
+          <li>TOML</li>
+          <li>TypeScript and TSX</li>
+          <li>XML</li>
+          <li>YAML</li>
+        </ul>
+        <h3>From the Tenmoku registry</h3>
+        <ul>
+          <li>Angular template</li>
+          <li>Assembly</li>
+          <li>Astro</li>
+          <li>Awk</li>
+          <li>Batch</li>
+          <li>BibTeX</li>
+          <li>Bicep</li>
+          <li>Blade</li>
+          <li>C#</li>
+          <li>C++</li>
+          <li>Clojure</li>
+          <li>CMake</li>
+          <li>Common Lisp</li>
+          <li>CUDA</li>
+          <li>Cython</li>
+          <li>D</li>
+          <li>Dart</li>
+          <li>Devicetree</li>
+          <li>EJS</li>
+          <li>Elixir</li>
+          <li>Elm</li>
+          <li>Emacs Lisp</li>
+          <li>ERB</li>
+          <li>Erlang</li>
+          <li>F#</li>
+          <li>Fish</li>
+          <li>Fluent</li>
+          <li>Fortran</li>
+          <li>GDScript</li>
+          <li>Gleam</li>
+          <li>GLSL</li>
+          <li>Go checksum</li>
+          <li>Go module</li>
+          <li>Go template</li>
+          <li>Go workspace</li>
+          <li>GraphQL</li>
+          <li>Graphviz DOT</li>
+          <li>Groovy</li>
+          <li>Handlebars</li>
+          <li>Haskell</li>
+          <li>HCL</li>
+          <li>HEEx</li>
+          <li>HLSL</li>
+          <li>HTTP request</li>
+          <li>Java properties</li>
+          <li>Jinja</li>
+          <li>Julia</li>
+          <li>KDL</li>
+          <li>Kotlin</li>
+          <li>LaTeX</li>
+          <li>Lean 4</li>
+          <li>Liquid</li>
+          <li>Luau</li>
+          <li>MATLAB</li>
+          <li>Mermaid</li>
+          <li>Meson</li>
+          <li>Nginx config</li>
+          <li>Nim</li>
+          <li>Nix</li>
+          <li>Nushell</li>
+          <li>Objective-C</li>
+          <li>OCaml</li>
+          <li>Perl</li>
+          <li>PHP</li>
+          <li>PowerShell</li>
+          <li>Prisma</li>
+          <li>Protocol Buffers</li>
+          <li>R</li>
+          <li>Racket</li>
+          <li>Razor</li>
+          <li>reStructuredText</li>
+          <li>RON</li>
+          <li>Ruby</li>
+          <li>Scala</li>
+          <li>Scheme</li>
+          <li>SCSS</li>
+          <li>Solidity</li>
+          <li>SQL</li>
+          <li>Starlark</li>
+          <li>Svelte</li>
+          <li>Swift</li>
+          <li>Terraform</li>
+          <li>Twig</li>
+          <li>Typst</li>
+          <li>Verilog and SystemVerilog</li>
+          <li>VHDL</li>
+          <li>Vim script</li>
+          <li>Vue</li>
+          <li>WebAssembly text</li>
+          <li>WGSL</li>
+          <li>WIT</li>
+          <li>Wolfram</li>
+          <li>Zig</li>
+        </ul>
+      </div>
+      <p class="small">Language servers, for completion, go to definition and the rest, are a separate list: see <a href="#features">the IDE parts</a> below.</p>
+    </section>
+
+    <section id="security" class="spotlight" aria-labelledby="security-title">
+      <p class="eyebrow">Security</p>
+      <h2 id="security-title">Plugins run in a sandbox, with only what you grant</h2>
+      <p class="intro">An editor plugin is someone else's code running next to your source, your keys and your shell. In Tenmoku, each plugin runs in its own WebAssembly sandbox, so a malicious or compromised plugin can reach far less than native code could. That reduces the risk from a bad update or a hijacked package; it doesn't remove it.</p>
+      <div class="features">
+        <article>
+          <h3>No access until you say so</h3>
+          <ul>
+            <li>A plugin is a WebAssembly component, not a native library. It starts with no access to your files, the network, other programs or your environment variables.</li>
+            <li>It asks for each capability by name: read the open workspace, write it, reach a named host, run a named program. You see the list in a prompt, and nothing is granted until you accept.</li>
+            <li>Reading your code together with network access shows an extra warning. Any host or any program shows as full access and needs a second acceptance.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Contained when it runs</h3>
+          <ul>
+            <li>File access stops at the open workspace's folders, read-only unless you granted writing. Neither <code>..</code> nor a symlink leads out, and raw sockets are denied.</li>
+            <li>Each plugin has its own memory limit (64&nbsp;MiB by default) and a deadline on every call. Going past either unloads it.</li>
+            <li>An update that asks for more stops and asks you again; the old version keeps running until you answer. You can revoke a grant or uninstall a plugin at any time.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>A repository can't bring its own code</h3>
+          <ul>
+            <li>Plugins install only into your own extensions folder. A project's <code>.tenmoku/extensions</code> can never supply one, and a project's settings can't turn plugins on.</li>
+            <li>The first time you open a folder, Tenmoku asks whether you trust its authors. Until you do, it doesn't start language servers or run the project's debug configurations and tasks, which can run its code.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Signed, checked downloads</h3>
+          <ul>
+            <li>Grammars are WebAssembly too. The registry's index is signed (Ed25519), the app checks that signature and every file's SHA-256 hash before it installs anything, and it refuses an older index, so a stale one can't be replayed.</li>
+            <li>Tenmoku's own Rust dependencies are checked in CI with cargo-deny: crates.io only, no unknown git sources, and only allowed licences.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="small">Code plugins are a preview, off by default (the <code>extensions.plugins_preview</code> setting). A program you let a plugin run runs outside the sandbox, with your permissions, so grant <code>process.spawn</code> as you would install that program. <a href="https://github.com/tenmoku-editor/tenmoku/blob/main/docs/plugins/authoring.md">How plugins, capabilities and limits work</a>.</p>
+    </section>
 
     <section id="features" class="features" aria-label="Features">
       <article>
@@ -86,11 +260,6 @@
       <article>
         <h2>AI agents, in their own lane</h2>
         <p>The Claude chat panel works with your own Anthropic API key. Its edits don't land in your files: they arrive as proposed changes, which you accept or reject hunk by hunk, and a turn can be reverted as a whole. The Agents panel lists each agent's lane and what it still has pending, and lines an agent wrote stay marked as its work.</p>
-      </article>
-
-      <article>
-        <h2>69 more languages, on demand</h2>
-        <p>Rust, Python, JavaScript, TypeScript, Go, C, Java, HTML, CSS, Markdown and the usual config formats are built in. Another 69, from C++, C#, Kotlin and Swift to SQL, Zig and Nix, come as WebAssembly grammars from a signed registry: the app checks the index's signature and each download's hash before it installs one.</p>
       </article>
 
       <article>
