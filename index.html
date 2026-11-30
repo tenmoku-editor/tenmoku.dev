@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tenmoku: a free, native code editor</title>
-  <meta name="description" content="Tenmoku is a free, open-source code editor written in Rust with a GPU-rendered UI. Language servers, a debugger, Git, a terminal, vim mode, more than 100 languages, sandboxed WebAssembly plugins and AI agents whose edits you review. macOS, Windows and Linux.">
+  <meta name="description" content="Tenmoku is a free, open-source code editor written in Rust with a GPU-rendered UI. Language servers, a debugger, Git, a terminal, vim mode, 118 languages, sandboxed WebAssembly plugins and AI agents whose edits you review. macOS, Windows and Linux.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1c1613" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -40,7 +40,7 @@
     <section class="hero">
       <p class="eyebrow">Free and open source · Apache-2.0 · pre-1.0</p>
       <h1>A code editor that feels like a native app, because it is one.</h1>
-      <p class="lede">Tenmoku is written in Rust on <a href="https://www.gpui.rs/">GPUI</a> and drawn by your GPU. It has the parts of an IDE you reach for every day, from language servers to a debugger, highlighting for more than 100 languages, and no embedded web runtime. Plugins run in a WebAssembly sandbox, with only the access you grant.</p>
+      <p class="lede">Tenmoku is written in Rust on <a href="https://www.gpui.rs/">GPUI</a> and drawn by your GPU, with no embedded web runtime. You get the IDE parts you reach for every day, highlighting for <a href="#languages">118 languages</a>, and <a href="#security">plugins that touch only what you grant</a>.</p>
       <div class="cta">
         <a class="button primary" href="#download">Download</a>
         <a class="button" href="https://github.com/tenmoku-editor/tenmoku">View the source</a>
@@ -56,10 +56,106 @@
       <figcaption>Tenmoku editing its own source: a Rust file beside a Markdown preview, the Structure view, and btop in the terminal beside the Git graph.</figcaption>
     </figure>
 
+    <section id="highlights" class="highlights" aria-labelledby="highlights-title">
+      <p class="eyebrow">Why Tenmoku</p>
+      <h2 id="highlights-title">Fast and light, with plugins on a short leash.</h2>
+      <ul>
+        <li><a href="#fast">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          <strong>Fast from the first frame</strong>
+          <span>A million-line file is on screen 200&nbsp;ms after launch, and scrolling holds 120&nbsp;fps.</span>
+        </a></li>
+        <li><a href="#fast">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="m5 19 9-9"/></svg>
+          <strong>Light: no web runtime</strong>
+          <span>Native Rust, drawn by your GPU. No Electron, no browser engine, under 1% of a CPU core at idle.</span>
+        </a></li>
+        <li><a href="#languages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 5-3 14"/></svg>
+          <strong>118 languages</strong>
+          <span>Tree-sitter highlighting for every one: 25 built in, 93 a click away from Tenmoku's signed registry.</span>
+        </a></li>
+        <li><a href="#security">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <strong>Plugins in a sandbox</strong>
+          <span>Each plugin runs in its own WebAssembly sandbox and gets only the folders, hosts and programs you grant.</span>
+        </a></li>
+        <li><a href="#supply-chain">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5"/><path d="M12 12v9"/></svg>
+          <strong>Less supply-chain exposure</strong>
+          <span>A repository can't bring or switch on plugins, and every language download is signed and checked.</span>
+        </a></li>
+        <li><a href="#ide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg>
+          <strong>The IDE parts you use</strong>
+          <span>Language servers, a debugger, Git, a terminal and Markdown preview, without the weight.</span>
+        </a></li>
+        <li><a href="#vim">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>
+          <strong>Vim mode that matches Neovim</strong>
+          <span>Tested byte for byte against recordings from Neovim itself.</span>
+        </a></li>
+        <li><a href="#ai">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2 6.5 6.5 2.5-6.5 2.5L12 21l-2-6.5L3.5 12 10 9.5z"/></svg>
+          <strong>AI edits you approve</strong>
+          <span>Agent changes arrive as proposals you accept or reject, hunk by hunk.</span>
+        </a></li>
+        <li><a href="#platforms">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+          <strong>macOS, Windows and Linux</strong>
+          <span>Free and open source. No account, no sign-in, no admin rights on Windows.</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section id="features" class="features" aria-label="Features">
+      <article id="fast">
+        <h2>Fast and light</h2>
+        <p>Native from top to bottom: Metal on macOS, Direct3D on Windows, Vulkan on Linux. No Electron, no browser engine.</p>
+        <ul>
+          <li>A 1-million-line, 33&nbsp;MB file is on screen 200&nbsp;ms after launch (median).</li>
+          <li>Scrolling holds 120&nbsp;fps.</li>
+          <li>Idle, it uses under 1% of one CPU core.</li>
+        </ul>
+        <p class="small">Release build on an M3 Max MacBook Pro, from <a href="https://github.com/tenmoku-editor/tenmoku/blob/main/PERF.md">PERF.md</a>, which says how each number is measured.</p>
+      </article>
+
+      <article id="ide">
+        <h2>The IDE parts you use, without the weight</h2>
+        <ul>
+          <li><strong>Language servers</strong> for Rust, Python, TypeScript, Go, CSS, Java, Kotlin and C# (the servers on your PATH): completion, hover, go to definition, peek, references, rename, code actions, inlay hints, format on save.</li>
+          <li><strong>A debugger</strong> over the Debug Adapter Protocol: breakpoints, stepping, Variables, Watch and the call stack, for Rust, C and C++, Python, Go and Java.</li>
+          <li><strong>Rust tests</strong> run from the editor, with live counts and each test's result kept.</li>
+          <li><strong>Git</strong>: a log with its branch graph, line blame, a change bar in the gutter, diffs, stash and branches.</li>
+          <li>The <strong>project tree</strong>, find and replace across the project, a <strong>terminal</strong>, multiple cursors, sticky scroll, a minimap and Markdown preview.</li>
+        </ul>
+      </article>
+
+      <article id="vim">
+        <h2>Vim mode that behaves like Neovim</h2>
+        <p>Motions, operators, text objects, remaps, ex commands, macros and marks. It isn't Neovim's code: it's checked against it. A corpus of cases in the repository was recorded from Neovim 0.12.4, and the tests compare Tenmoku with those recordings byte for byte: the text, the cursor, the mode, the registers and the marks.</p>
+        <p class="small"><a href="https://github.com/tenmoku-editor/tenmoku/blob/main/docs/vim.md">What vim mode supports, and where it differs</a></p>
+      </article>
+
+      <article id="ai">
+        <h2>AI agents, in their own lane</h2>
+        <p>The Claude chat panel works with your own Anthropic API key. Its edits don't land in your files: they arrive as proposed changes, which you accept or reject hunk by hunk, and a turn can be reverted as a whole. The Agents panel lists each agent's lane and what it still has pending, and lines an agent wrote stay marked as its work.</p>
+      </article>
+
+      <article id="platforms">
+        <h2>Everywhere you work</h2>
+        <ul>
+          <li><strong>macOS</strong> on Apple Silicon.</li>
+          <li><strong>Windows</strong> 10 (1903 or later) and 11, on x64 and ARM64: an installer per user, no administrator rights.</li>
+          <li><strong>Linux</strong> on x86_64: an AppImage or a tarball, on X11 or Wayland.</li>
+        </ul>
+      </article>
+    </section>
+
     <section id="languages" class="spotlight" aria-labelledby="languages-title">
       <p class="eyebrow">Languages</p>
-      <h2 id="languages-title">More than 100 languages, built and signed by Tenmoku</h2>
-      <p class="intro">Every language below gets tree-sitter syntax highlighting, and a language inside another, such as a code block in Markdown or a regular expression in a string, is highlighted as itself. 25 are built into the app. The other 93 are WebAssembly grammars that the Tenmoku project builds from source and publishes in its own signed registry, not a third-party marketplace: the first time you open a file of one, Tenmoku offers to install it. Machines that can't reach GitHub can install the same files from an offline language pack.</p>
+      <h2 id="languages-title">118 languages, each one built and signed by Tenmoku</h2>
+      <p class="intro">Every language here gets tree-sitter highlighting, and code inside other code, like a block in Markdown or a regex in a string, is highlighted as its own language. 25 ship in the app. The other 93 come from Tenmoku's own signed registry, built from source, not a third-party marketplace: open a file and Tenmoku offers to install its grammar. Machines that can't reach GitHub use the offline language pack.</p>
       <div class="langs">
         <h3>Built in</h3>
         <ul>
@@ -186,90 +282,46 @@
           <li>Zig</li>
         </ul>
       </div>
-      <p class="small">Language servers, for completion, go to definition and the rest, are a separate list: see <a href="#features">the IDE parts</a> below.</p>
+      <p class="small">Language servers, for completion, go to definition and the rest, are a separate list: see <a href="#ide">the IDE parts</a>.</p>
     </section>
 
     <section id="security" class="spotlight" aria-labelledby="security-title">
       <p class="eyebrow">Security</p>
-      <h2 id="security-title">Plugins run in a sandbox, with only what you grant</h2>
-      <p class="intro">An editor plugin is someone else's code running next to your source, your keys and your shell. In Tenmoku, each plugin runs in its own WebAssembly sandbox, so a malicious or compromised plugin can reach far less than native code could. That reduces the risk from a bad update or a hijacked package; it doesn't remove it.</p>
+      <h2 id="security-title">Plugins get exactly what you grant, and nothing more</h2>
+      <p class="intro">Your editor sits next to your source, your keys and your shell. Unlike extensions that run with full access to your machine, every Tenmoku plugin runs in its own WebAssembly sandbox, and a project can't bring code of its own. For a team, that means a smaller supply-chain surface, by design.</p>
       <div class="features">
         <article>
-          <h3>No access until you say so</h3>
+          <h3>Nothing until you grant it</h3>
           <ul>
-            <li>A plugin is a WebAssembly component, not a native library. It starts with no access to your files, the network, other programs or your environment variables.</li>
-            <li>It asks for each capability by name: read the open workspace, write it, reach a named host, run a named program. You see the list in a prompt, and nothing is granted until you accept.</li>
-            <li>Reading your code together with network access shows an extra warning. Any host or any program shows as full access and needs a second acceptance.</li>
+            <li>A plugin starts with no access to your files, the network, other programs or your environment variables.</li>
+            <li>It asks for what it needs by name: read the workspace, write it, reach a named host, run a named program. Nothing is granted until you accept.</li>
+            <li>Broad requests stand out. Reading your code plus network access gets an extra warning, and any host or any program needs a second acceptance.</li>
           </ul>
         </article>
         <article>
-          <h3>Contained when it runs</h3>
+          <h3>Contained while it runs</h3>
           <ul>
-            <li>File access stops at the open workspace's folders, read-only unless you granted writing. Neither <code>..</code> nor a symlink leads out, and raw sockets are denied.</li>
-            <li>Each plugin has its own memory limit (64&nbsp;MiB by default) and a deadline on every call. Going past either unloads it.</li>
-            <li>An update that asks for more stops and asks you again; the old version keeps running until you answer. You can revoke a grant or uninstall a plugin at any time.</li>
+            <li>File access stops at the workspace's folders, read-only unless you grant writing. Neither <code>..</code> nor a symlink leads out, and raw sockets are denied.</li>
+            <li>Each plugin has its own memory limit and a deadline on every call. A plugin that goes past either is unloaded.</li>
+            <li>An update that wants more access asks you first. Revoke a grant or uninstall a plugin at any time.</li>
+          </ul>
+        </article>
+        <article id="supply-chain">
+          <h3>A repository can't bring its own plugins</h3>
+          <ul>
+            <li>Plugins install only into your own extensions folder. A project can't supply one, and its settings can't turn plugins on.</li>
+            <li>A new folder asks whether you trust its authors before its language servers, debug configurations or tasks run.</li>
           </ul>
         </article>
         <article>
-          <h3>A repository can't bring its own code</h3>
+          <h3>Signed, verified language downloads</h3>
           <ul>
-            <li>Plugins install only into your own extensions folder. A project's <code>.tenmoku/extensions</code> can never supply one, and a project's settings can't turn plugins on.</li>
-            <li>The first time you open a folder, Tenmoku asks whether you trust its authors. Until you do, it doesn't start language servers or run the project's debug configurations and tasks, which can run its code.</li>
-          </ul>
-        </article>
-        <article>
-          <h3>Signed, checked downloads</h3>
-          <ul>
-            <li>Grammars are WebAssembly too. The registry's index is signed (Ed25519), the app checks that signature and every file's SHA-256 hash before it installs anything, and it refuses an older index, so a stale one can't be replayed.</li>
-            <li>Tenmoku's own Rust dependencies are checked in CI with cargo-deny: crates.io only, no unknown git sources, and only allowed licences.</li>
+            <li>The language registry's index is signed (Ed25519), every file's SHA-256 hash is checked before it installs, and an older index is refused, so a stale one can't be replayed.</li>
+            <li>Tenmoku's own Rust dependencies are checked in CI: crates.io only, no unknown git sources, approved licences only.</li>
           </ul>
         </article>
       </div>
-      <p class="small">Code plugins are a preview, off by default (the <code>extensions.plugins_preview</code> setting). A program you let a plugin run runs outside the sandbox, with your permissions, so grant <code>process.spawn</code> as you would install that program. <a href="https://github.com/tenmoku-editor/tenmoku/blob/main/docs/plugins/authoring.md">How plugins, capabilities and limits work</a>.</p>
-    </section>
-
-    <section id="features" class="features" aria-label="Features">
-      <article>
-        <h2>Fast and light</h2>
-        <p>Native from top to bottom: Metal on macOS, Direct3D on Windows, Vulkan on Linux. No Electron, no browser engine.</p>
-        <ul>
-          <li>A 1-million-line, 33&nbsp;MB file is on screen 200&nbsp;ms after launch (median).</li>
-          <li>Scrolling holds 120&nbsp;fps.</li>
-          <li>Idle, it uses under 1% of one CPU core.</li>
-        </ul>
-        <p class="small">Release build on an M3 Max MacBook Pro, from <a href="https://github.com/tenmoku-editor/tenmoku/blob/main/PERF.md">PERF.md</a>, which says how each number is measured.</p>
-      </article>
-
-      <article>
-        <h2>The IDE parts you use, without the weight</h2>
-        <ul>
-          <li><strong>Language servers</strong> for Rust, Python, TypeScript, Go, CSS, Java, Kotlin and C# (the servers on your PATH): completion, hover, go to definition, peek, references, rename, code actions, inlay hints, format on save.</li>
-          <li><strong>A debugger</strong> over the Debug Adapter Protocol: breakpoints, stepping, Variables, Watch and the call stack, for Rust, C and C++, Python, Go and Java.</li>
-          <li><strong>Rust tests</strong> run from the editor, with live counts and each test's result kept.</li>
-          <li><strong>Git</strong>: a log with its branch graph, line blame, a change bar in the gutter, diffs, stash and branches.</li>
-          <li>The <strong>project tree</strong>, find and replace across the project, a <strong>terminal</strong>, multiple cursors, sticky scroll, a minimap and Markdown preview.</li>
-        </ul>
-      </article>
-
-      <article>
-        <h2>Vim mode that behaves like Neovim</h2>
-        <p>Motions, operators, text objects, remaps, ex commands, macros and marks. It isn't Neovim's code: it's checked against it. A corpus of cases in the repository was recorded from Neovim 0.12.4, and the tests compare Tenmoku with those recordings byte for byte: the text, the cursor, the mode, the registers and the marks.</p>
-        <p class="small"><a href="https://github.com/tenmoku-editor/tenmoku/blob/main/docs/vim.md">What vim mode supports, and where it differs</a></p>
-      </article>
-
-      <article>
-        <h2>AI agents, in their own lane</h2>
-        <p>The Claude chat panel works with your own Anthropic API key. Its edits don't land in your files: they arrive as proposed changes, which you accept or reject hunk by hunk, and a turn can be reverted as a whole. The Agents panel lists each agent's lane and what it still has pending, and lines an agent wrote stay marked as its work.</p>
-      </article>
-
-      <article>
-        <h2>Everywhere you work</h2>
-        <ul>
-          <li><strong>macOS</strong> on Apple Silicon.</li>
-          <li><strong>Windows</strong> 10 (1903 or later) and 11, on x64 and ARM64: an installer per user, no administrator rights.</li>
-          <li><strong>Linux</strong> on x86_64: an AppImage or a tarball, on X11 or Wayland.</li>
-        </ul>
-      </article>
+      <p class="small">Code plugins are in preview and off by default. A program you let a plugin run runs outside the sandbox, with your permissions. <a href="https://github.com/tenmoku-editor/tenmoku/blob/main/docs/plugins/authoring.md">How plugins, capabilities and limits work</a>.</p>
     </section>
 
     <section id="download" class="download">
